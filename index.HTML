@@ -1,0 +1,735 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DAKSTOCK | Custom Apparel</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,700;1,900&family=Montserrat:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: #080808;
+            color: #ffffff;
+        }
+
+        /* Advertisement Background */
+
+        .advertisement {
+            position: relative;
+            min-height: 100vh;
+            overflow: hidden;
+            padding: 30px 6%;
+            background:
+                linear-gradient(#ffffff08 1px, transparent 1px),
+                linear-gradient(90deg, #ffffff08 1px, transparent 1px),
+                radial-gradient(ellipse at bottom right, #e60016, transparent 65%),
+                linear-gradient(145deg, #080808, #242424);
+            background-size: 60px 60px, 60px 60px, cover, cover;
+            border-top: 5px solid #e60016;
+        }
+
+        /* Navigation */
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 25px;
+            position: relative;
+            z-index: 5;
+        }
+
+        .logo {
+            font-size: 32px;
+            font-weight: 900;
+            font-style: italic;
+            letter-spacing: -1px;
+        }
+
+        .logo span {
+            color: #ff002b;
+        }
+
+        .brand-description {
+            font-size: 10px;
+            letter-spacing: 4px;
+            margin-top: 6px;
+            color: #bbbbbb;
+        }
+
+        nav {
+            display: flex;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: white;
+            font-size: 13px;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #ff3344;
+        }
+
+        /* Background Typography */
+
+        .background-title {
+            text-align: center;
+            position: absolute;
+            top: 100px;
+            left: 0;
+            width: 100%;
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: clamp(100px, 24vw, 360px);
+            font-weight: 900;
+            font-style: italic;
+            line-height: 1;
+            letter-spacing: -5px;
+            color: #ffffff30;
+            pointer-events: none;
+        }
+
+        .premium-text {
+            text-align: center;
+            letter-spacing: 8px;
+            font-size: 11px;
+            font-weight: 600;
+            margin-top: 45px;
+        }
+
+        /* Main Content */
+
+        .hero {
+            position: relative;
+            z-index: 2;
+            display: grid;
+            grid-template-columns: 1fr 1.8fr 1fr;
+            align-items: center;
+            gap: 25px;
+            min-height: 650px;
+        }
+
+        /* Left Information */
+
+        .left-content h2 {
+            font-size: 27px;
+            font-style: italic;
+            border-left: 5px solid #ff002b;
+            padding-left: 15px;
+            margin-bottom: 35px;
+            line-height: 1.3;
+        }
+
+        .feature {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 22px;
+        }
+
+        .feature-icon {
+            border: 1px solid #ff002b;
+            border-radius: 8px;
+            padding: 10px;
+            min-width: 45px;
+            text-align: center;
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .feature p {
+            font-size: 12px;
+            font-weight: 600;
+            line-height: 1.6;
+        }
+
+        /* Product Image */
+
+        .product {
+            position: relative;
+            text-align: center;
+        }
+
+        .product img {
+            width: 100%;
+            max-width: 580px;
+            filter: drop-shadow(15px 25px 25px #0009);
+            animation: floating 5s ease-in-out infinite;
+            transition: transform 0.4s;
+        }
+
+        .product:hover img {
+            animation-play-state: paused;
+            transform: scale(1.04);
+        }
+
+        @keyframes floating {
+
+            0%, 100% {
+                transform: translateY(0) rotate(-3deg);
+            }
+
+            50% {
+                transform: translateY(-15px) rotate(-3deg);
+            }
+        }
+
+        .product-name {
+            font-size: 12px;
+            letter-spacing: 6px;
+            margin-top: 20px;
+            color: #cccccc;
+        }
+
+        /* Right Information */
+
+        .right-content h2 {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 42px;
+            font-style: italic;
+            line-height: 1;
+            margin-bottom: 35px;
+        }
+
+        .right-content h2 span {
+            color: #ff2438;
+        }
+
+        .right-content h3 {
+            font-size: 15px;
+            letter-spacing: 3px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #ffffff50;
+            padding-bottom: 10px;
+        }
+
+        .right-content ul {
+            list-style: none;
+        }
+
+        .right-content li {
+            font-size: 13px;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+
+        .right-content li::before {
+            content: "✓";
+            color: white;
+            background: #e60016;
+            padding: 3px 6px;
+            border-radius: 3px;
+            margin-right: 10px;
+        }
+
+        /* Product Specifications */
+
+        .specifications {
+            border: 1px solid #ffffff60;
+            padding: 20px;
+            margin-top: 30px;
+            max-width: 260px;
+            background: #00000030;
+        }
+
+        .specifications h4 {
+            color: #ff3344;
+            font-size: 13px;
+            margin-bottom: 12px;
+        }
+
+        .specifications p {
+            font-size: 11px;
+            line-height: 1.9;
+        }
+
+        /* Service Banner */
+
+        .services {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 25px;
+            padding: 25px;
+            border-top: 1px solid #ffffff40;
+            border-bottom: 1px solid #ffffff40;
+            background: #00000020;
+        }
+
+        .service {
+            text-align: center;
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 2px;
+        }
+
+        /* Bottom Advertisement */
+
+        .bottom {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 30px;
+            padding-top: 35px;
+            padding-bottom: 20px;
+        }
+
+        .bottom h3 {
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        .bottom p {
+            font-size: 12px;
+            color: #dddddd;
+        }
+
+        .customize-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 30px;
+            background: white;
+            color: black;
+            border: none;
+            padding: 16px 35px;
+            font-family: 'Barlow Condensed', sans-serif;
+            font-weight: 900;
+            font-style: italic;
+            font-size: 27px;
+            cursor: pointer;
+            box-shadow: 5px 5px 0 #ff002b;
+            transition: 0.3s;
+        }
+
+        .customize-btn:hover {
+            background: #e60016;
+            color: white;
+            box-shadow: 5px 5px 0 white;
+            transform: translateY(-4px);
+        }
+
+        /* Enquiry Form */
+
+        dialog {
+            width: min(450px, 90%);
+            max-height: 90vh;
+            margin: auto;
+            background: #151515;
+            color: white;
+            border: 1px solid #e60016;
+            border-radius: 12px;
+            padding: 30px;
+        }
+
+        dialog::backdrop {
+            background: #000000bb;
+            backdrop-filter: blur(6px);
+        }
+
+        .form-box h2 {
+            margin-bottom: 10px;
+        }
+
+        .form-box p {
+            font-size: 13px;
+            color: #bbbbbb;
+            margin-bottom: 20px;
+        }
+
+        .form-box input,
+        .form-box select,
+        .form-box textarea {
+            width: 100%;
+            padding: 13px;
+            margin-bottom: 15px;
+            border: 1px solid #555;
+            background: #222;
+            color: white;
+            border-radius: 5px;
+            font-family: inherit;
+        }
+
+        .form-box textarea {
+            min-height: 90px;
+            resize: vertical;
+        }
+
+        .submit-btn {
+            width: 100%;
+            background: #e60016;
+            color: white;
+            border: none;
+            padding: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        .close-btn {
+            float: right;
+            cursor: pointer;
+            font-size: 28px;
+            color: white;
+            background: transparent;
+            border: none;
+        }
+
+        #formMessage {
+            margin-top: 15px;
+        }
+
+        /* Mobile Responsive Design */
+
+        @media (max-width: 900px) {
+
+            header {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            nav {
+                justify-content: center;
+            }
+
+            .hero {
+                grid-template-columns: 1fr;
+                padding-top: 60px;
+            }
+
+            .product {
+                grid-row: 1;
+            }
+
+            .product img {
+                max-width: 420px;
+            }
+
+            .background-title {
+                top: 185px;
+            }
+
+            .premium-text {
+                font-size: 9px;
+                letter-spacing: 3px;
+            }
+
+            .left-content,
+            .right-content {
+                padding: 20px 0;
+            }
+
+            .bottom {
+                justify-content: center;
+                text-align: center;
+            }
+
+            .services {
+                flex-direction: column;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation: none !important;
+                transition: none !important;
+                scroll-behavior: auto !important;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <main class="advertisement">
+
+        <!-- Brand Header -->
+
+        <header>
+
+            <div>
+                <div class="logo">
+                    <span>//</span> DAKSTOCK
+                </div>
+
+                <div class="brand-description">
+                    CUSTOM APPAREL MANUFACTURING
+                </div>
+            </div>
+
+            <nav>
+                <a href="#product">T-Shirts</a>
+                <a href="#services">Polos</a>
+                <a href="#services">Jerseys</a>
+                <a href="#services">Hoodies</a>
+                <a href="#contact">Contact</a>
+            </nav>
+
+        </header>
+
+        <div class="premium-text">
+            PREMIUM CUSTOM APPAREL
+        </div>
+
+        <div class="background-title" aria-hidden="true">
+            CUSTOM
+        </div>
+
+        <!-- Main Advertisement -->
+
+        <section class="hero" id="product">
+
+            <div class="left-content">
+
+                <h2>
+                    CUSTOM<br>
+                    APPAREL<br>
+                    SOLUTIONS
+                </h2>
+
+                <div class="feature">
+                    <div class="feature-icon">01</div>
+                    <p>PREMIUM<br>FABRICS</p>
+                </div>
+
+                <div class="feature">
+                    <div class="feature-icon">02</div>
+                    <p>PRECISION<br>STITCHING</p>
+                </div>
+
+                <div class="feature">
+                    <div class="feature-icon">03</div>
+                    <p>CUSTOM<br>PRINTING</p>
+                </div>
+
+                <div class="feature">
+                    <div class="feature-icon">04</div>
+                    <p>EMBROIDERY<br>OPTIONS</p>
+                </div>
+
+                <div class="specifications">
+
+                    <h4>DAKSTOCK / PERFORMANCE</h4>
+
+                    <p>
+                        CUSTOM PERFORMANCE T-SHIRTS
+                        <br>
+                        Breathable Fabric
+                        <br>
+                        Customized Colours & Designs
+                        <br>
+                        Made for Your Requirements
+                    </p>
+
+                </div>
+
+            </div>
+
+            <!-- Product Photograph -->
+
+            <div class="product">
+
+                <img src="DAKSTOCK.png"
+                     alt="Dakstock black red and white customized T-shirt">
+
+                <div class="product-name">
+                    DESIGNED TO REPRESENT YOU
+                </div>
+
+            </div>
+
+            <!-- Promotional Information -->
+
+            <div class="right-content">
+
+                <h2>
+                    YOUR DESIGN.<br>
+                    OUR<br>
+                    <span>MANUFACTURING.</span>
+                </h2>
+
+                <h3>WE SERVE</h3>
+
+                <ul>
+                    <li>Businesses</li>
+                    <li>Sports Teams</li>
+                    <li>Colleges & Schools</li>
+                    <li>Events & Marathons</li>
+                    <li>Cafés & Retail Stores</li>
+                    <li>Corporate Companies</li>
+                </ul>
+
+                <div class="specifications">
+
+                    <h4>DESIGNED FOR YOU</h4>
+
+                    <p>
+                        BREATHABLE
+                        <br>
+                        LIGHTWEIGHT
+                        <br>
+                        COMFORTABLE
+                        <br>
+                        FULLY CUSTOMIZABLE
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Manufacturing Services -->
+
+        <section class="services" id="services">
+
+            <div class="service">
+                DIRECT MANUFACTURING
+            </div>
+
+            <div class="service">
+                FLEXIBLE ORDER QUANTITIES
+            </div>
+
+            <div class="service">
+                COMPLETE CUSTOMIZATION
+            </div>
+
+        </section>
+
+        <!-- Call To Action -->
+
+        <footer class="bottom" id="contact">
+
+            <div>
+
+                <h3>GET YOUR CUSTOM QUOTE TODAY</h3>
+
+                <p>
+                    Your Brand. Your Identity. Our Manufacturing.
+                </p>
+
+            </div>
+
+            <button class="customize-btn" onclick="openForm()">
+
+                CUSTOMIZE NOW →
+
+            </button>
+
+        </footer>
+
+    </main>
+
+    <!-- Interactive Enquiry Form -->
+
+    <dialog id="popup">
+
+        <div class="form-box">
+
+            <button class="close-btn"
+                    aria-label="Close enquiry form"
+                    onclick="closeForm()">×</button>
+
+            <h2>MAKE IT YOURS.</h2>
+
+            <p>Tell us your custom apparel requirements.</p>
+
+            <form id="enquiryForm">
+
+                <input type="text"
+                       placeholder="Your Name"
+                       aria-label="Your name"
+                       required>
+
+                <input type="email"
+                       placeholder="Email Address"
+                       aria-label="Email address"
+                       required>
+
+                <input type="tel"
+                       placeholder="Phone Number"
+                       aria-label="Phone number"
+                       required>
+
+                <select aria-label="Product" required>
+
+                    <option value="">Select Product</option>
+                    <option>Customized T-Shirts</option>
+                    <option>Polo T-Shirts</option>
+                    <option>Sports Jerseys</option>
+                    <option>Corporate Uniforms</option>
+                    <option>Hoodies</option>
+                    <option>Other Merchandise</option>
+
+                </select>
+
+                <input type="number"
+                       placeholder="Required Quantity"
+                       aria-label="Required quantity"
+                       min="1"
+                       required>
+
+                <textarea placeholder="Your Requirements"
+                          aria-label="Your requirements"></textarea>
+
+                <button type="submit" class="submit-btn">
+                    REQUEST A QUOTE
+                </button>
+
+                <p id="formMessage" role="status"></p>
+
+            </form>
+
+        </div>
+
+    </dialog>
+
+    <!-- JavaScript -->
+
+    <script>
+
+        const popup = document.getElementById("popup");
+
+        function openForm() {
+            popup.showModal();
+        }
+
+        function closeForm() {
+            popup.close();
+        }
+
+        document.getElementById("enquiryForm")
+            .addEventListener("submit", function(event) {
+
+                event.preventDefault();
+
+                document.getElementById("formMessage").textContent =
+                    "Demo completed! Your enquiry has not been sent to a server.";
+
+            });
+
+    </script>
+
+</body>
+</html>
